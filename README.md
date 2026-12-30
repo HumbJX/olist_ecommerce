@@ -31,3 +31,17 @@ A Junior Data Analytics project combining **Python (`pandas`)**, multi-table **S
 3. `python src/load_db.py`
 4. `python src/run_sql.py` *(generates CSV outputs in `reports/`)*
 5. Open `reports/olist_report.xlsx` for the formatted tables and charts.
+
+## 📊 Power BI Interactive Dashboard
+
+An interactive executive dashboard built in **Power BI Desktop** on top of the cleaned e-commerce dataset (`04_bi_dataset`) to track revenue performance, customer behavior, and regional distribution.
+
+![E-Commerce Sales Dashboard](dashboard_preview.png)
+
+### Key Metrics & DAX Implementation
+* **Total Revenue:** 16.01M
+* **Total Orders:** 99.44K
+* **Unique Customers:** 96.10K
+* **Average Check (AOV):** 160.99 — calculated via a custom DAX measure to avoid row-level duplication across multi-item orders:
+  ```dax
+  Average Check = DIVIDE(SUM('04_bi_dataset'[revenue]), DISTINCTCOUNT('04_bi_dataset'[order_id]), 0)
